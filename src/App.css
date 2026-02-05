@@ -1,0 +1,221 @@
+:root {
+  --primary-color: #ff4757;
+  --primary-hover: #ff6b81;
+  --secondary-color: #2f3542;
+  --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  --valentine-gradient: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+  --romantic-gradient: linear-gradient(135deg, #fff3f3 0%, #ffe0e0 100%);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ff758c;
+  /* Fallback */
+  background: -webkit-linear-gradient(to right, #ff7eb3, #ff758c);
+  background: linear-gradient(to right, #ff7eb3, #ff758c);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.centered-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.valentine-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.valentine-container:hover {
+  transform: translateY(-5px);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  margin-bottom: 1rem;
+}
+
+.text-container {
+  font-family: 'Sacramento', cursive;
+  font-size: 3.5rem;
+  color: #d63031;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yes-button {
+  background: #ff4757;
+  color: white;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+  font-size: 1.2rem;
+  min-width: 100px;
+}
+
+.yes-button:hover {
+  background: #ff6b81;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+}
+
+.no-button {
+  background: #ffffff;
+  color: #2f3542;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 2px solid #f1f2f6;
+  font-size: 1rem;
+}
+
+.no-button:hover {
+  background: #f1f2f6;
+  transform: translateY(-2px);
+}
+
+.success-message {
+  font-family: 'Sacramento', cursive;
+  font-size: 4rem;
+  color: #ff4757;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffe0e0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff758c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4757;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .valentine-container {
+    padding: 1.5rem;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .text-container {
+    font-size: 2.5rem;
+  }
+
+  img {
+    max-height: 200px;
+    object-fit: cover;
+  }
+
+  /* Handle the Yes button growth on mobile */
+  /* We prevent it from pushing everything off screen too easily */
+  .button-container {
+    position: relative;
+    /* Allow buttons to flow */
+  }
+}
+
+/* Floating Hearts Animation */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -10%;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 2rem;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
